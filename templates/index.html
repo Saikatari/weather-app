@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+    <title>Weather App</title>
+
+    <style>
+
+        body {
+            font-family: Arial;
+            background: linear-gradient(to right, #4facfe, #00f2fe);
+            text-align: center;
+            padding-top: 100px;
+            color: white;
+        }
+
+        .weather-box {
+            background: rgba(255,255,255,0.2);
+            padding: 30px;
+            border-radius: 15px;
+            width: 300px;
+            margin: auto;
+        }
+
+        input {
+            padding: 10px;
+            width: 200px;
+            border: none;
+            border-radius: 5px;
+        }
+
+        button {
+            padding: 10px 15px;
+            border: none;
+            border-radius: 5px;
+            background: #007BFF;
+            color: white;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #0056b3;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <div class="weather-box">
+
+        <h1>🌦️ Weather App</h1>
+
+        <form method="POST">
+
+            <input
+                type="text"
+                name="city"
+                placeholder="Enter city name"
+                required
+            >
+
+            <br><br>
+
+            <button type="submit">
+                Get Weather
+            </button>
+
+        </form>
+
+        {% if temperature %}
+
+            <h2>{{ city }}</h2>
+
+            <h1>{{ temperature }} °C</h1>
+            <h3>Humidity: {{ humidity }} %</h3>
+
+            <h3>Wind Speed: {{ wind_speed }} km/h</h3> 
+
+        {% endif %}
+
+    </div>
+
+</body>
+</html>
